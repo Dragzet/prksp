@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Заявки на ремонт{% endblock %}
+
+{% block content %}
+<h2>Заявки на ремонт</h2>
+<form method="get" class="filter-form">
+    {{ filter_form.search.label_tag }} {{ filter_form.search }}
+    {{ filter_form.status.label_tag }} {{ filter_form.status }}
+    {{ filter_form.priority.label_tag }} {{ filter_form.priority }}
+    {{ filter_form.equipment.label_tag }} {{ filter_form.equipment }}
+    <button type="submit">Фильтровать</button>
+    <a href="{% url 'request_list' %}">Сбросить</a>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Оборудование</th>
+        <th>Заголовок</th>
+        <th>Статус</th>
+        <th>Приоритет</th>
+        <th>Дата создания</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for request_item in request_list %}
+        <tr>
+            <td>{{ request_item.id }}</td>
+            <td>{{ request_item.equipment }}</td>
+            <td><a href="{% url 'request_detail' request_item.id %}">{{ request_item.title }}</a></td>
+            <td>{{ request_item.get_status_display }}</td>
+            <td>{{ request_item.get_priority_display }}</td>
+            <td>{{ request_item.created_at|date:'d.m.Y H:i' }}</td>
+            <td>
+                <a href="{% url 'request_update' request_item.id %}">Изменить</a>
+                <a href="{% url 'request_delete' request_item.id %}">Удалить</a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr>
+            <td colspan="7">Заявок пока нет.</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% if is_paginated %}
+<nav class="pagination">
+    {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}">Назад</a>
+    {% endif %}
+    <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}">Вперед</a>
+    {% endif %}
+</nav>
+{% endif %}
+{% endblock %}
+

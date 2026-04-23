@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Детали заявки{% endblock %}
+
+{% block content %}
+<h2>Заявка #{{ repair_request.id }}</h2>
+<p><b>Оборудование:</b> {{ repair_request.equipment }}</p>
+<p><b>Заголовок:</b> {{ repair_request.title }}</p>
+<p><b>Описание:</b> {{ repair_request.description }}</p>
+<p><b>Инициатор:</b> {{ repair_request.requester_name }}</p>
+<p><b>Телефон:</b> {{ repair_request.requester_phone }}</p>
+<p><b>Статус:</b> {{ repair_request.get_status_display }}</p>
+<p><b>Приоритет:</b> {{ repair_request.get_priority_display }}</p>
+<p><b>Плановая дата:</b> {{ repair_request.planned_date|date:'d.m.Y' }}</p>
+<p><b>Создано:</b> {{ repair_request.created_at|date:'d.m.Y H:i' }}</p>
+<p><b>Изменено:</b> {{ repair_request.updated_at|date:'d.m.Y H:i' }}</p>
+<p>
+    <a href="{% url 'request_update' repair_request.id %}">Изменить</a>
+    <a href="{% url 'request_delete' repair_request.id %}">Удалить</a>
+    <a href="{% url 'request_list' %}">К списку</a>
+</p>
+{% endblock %}
+
